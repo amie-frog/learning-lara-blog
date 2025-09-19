@@ -1,0 +1,387 @@
+/*
+    - Shared Styles -
+    Sets the global background and text color,
+    and defines reusable background and border gradients.
+*/
+:root {
+    --bg-gradient: linear-gradient(135deg, #0f1c42 0%, #080f24 100%);
+    --primary-gradient: linear-gradient(45deg, #00c6ff, #0072ff);
+    --secondary-gradient: linear-gradient(90deg, transparent, #00e5ff, transparent);
+    --primary-blue: #007bff;
+    --accent-blue-light: #00e5ff;
+    --subtle-blue: #122146;
+    --border-blue: #1a2a53;
+    --placeholder-color: #8899b8;
+    --text-color-subtle: #aaa;
+    --text-color-faded: #ddd;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: #fff;
+}
+
+/*
+    - Reusable Card/Section Styles -
+    Styles for backgrounds, borders, and transitions.
+*/
+.card, .page-link, .search-form-group, .subscribe-input {
+    background: var(--bg-gradient);
+    border: 2px solid var(--border-blue);
+    border-radius: 12px;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.card:hover, .page-link:hover, .search-form-group:focus-within {
+    transform: translateY(-5px);
+    border-color: var(--accent-blue-light);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+}
+
+.blog-card-body, .course-card {
+    background: var(--bg-gradient);
+}
+
+.subscribe-input {
+    background-color: transparent;
+    border-radius: 50px;
+}
+
+/*
+    - Hero Section -
+    Specific styles for the hero banner.
+*/
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    /* padding-top: 6rem; */
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    color: var(--accent-blue-light);
+    font-size: 1.25rem;
+    margin-top: 0.5rem;
+}
+
+.hero-text {
+    max-width: 600px;
+    margin: 1rem auto 2rem;
+}
+
+/*
+    - Stats Box & Other Borders -
+    Styles for the unique border effects.
+*/
+.stats-border-box {
+    position: relative;
+    padding: 2.5rem 0;
+    border-radius: 12px;
+    margin: 0 auto;
+    max-width: 900px;
+}
+
+.stats-border-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 12px;
+    padding: 2px;
+    background: var(--primary-gradient);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: -1;
+}
+
+/*
+    - Buttons & Badges -
+*/
+.custom-search-btn, .subscribe-btn {
+    background: var(--primary-gradient);
+    border: none;
+    color: #fff;
+}
+
+.course-badge {
+    background: var(--bg-gradient);
+    color: #fff;
+}
+
+/*
+    - Footer -
+*/
+.main-footer {
+    position: relative;
+    background: var(--bg-gradient);
+}
+
+.footer-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--secondary-gradient);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.7);
+}
+
+.main-footer .nav-link:hover {
+    color: var(--accent-blue-light) !important;
+}
+
+/*
+    - Other Refactored Styles -
+*/
+.blog-card-img {
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    height: 200px;
+    object-fit: cover;
+}
+
+.blog-card-body .card-title, .course-title {
+    color: #fff;
+    font-weight: bold;
+}
+
+.blog-intro-text, .course-subtitle {
+    color: var(--text-color-subtle);
+}
+
+.course-info, .course-fee {
+    color: var(--text-color-faded);
+}
+
+.custom-search-input, .subscribe-input {
+    color: #fff;
+    background-color: transparent;
+    border: none;
+}
+
+.custom-search-input::placeholder, .subscribe-input::placeholder {
+    color: var(--placeholder-color);
+}
+.admin-panel-card {
+    background: linear-gradient(135deg, #0f1c42 0%, #080f24 100%);
+    border-radius: 12px;
+}
+
+.admin-panel-content {
+    color: #fff;
+}
+
+.admin-table {
+    background-color: transparent !important;
+    border: none;
+    color: #fff;
+}
+
+.admin-table thead th {
+    background-color: #1a2a53;
+    color: #fff;
+    border-bottom: 2px solid #00c6ff;
+}
+
+.admin-table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+.admin-table tbody tr:hover {
+    background-color: #1a2a53;
+}
+
+.admin-table tbody tr td {
+    color: #fff;
+    border-top: 1px solid #1a2a53;
+}
+
+.admin-table tbody tr:first-child td {
+    border-top: none;
+}
+
+.admin-btn {
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+}
+
+.admin-btn-warning {
+    background-color: #ffc107;
+    color: #000;
+    border: none;
+}
+
+.admin-btn-danger {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+}
+
+.settings-page {
+    background-color: #0c1a3b;
+    border-radius: 12px;
+}
+
+.sidebar-menu .list-group-item {
+    background-color: transparent;
+    border: none;
+    color: #fff;
+    padding: 1rem 1.5rem;
+    transition: background-color 0.3s;
+}
+
+.sidebar-menu .list-group-item:hover,
+.sidebar-menu .list-group-item.active {
+    background-color: #1a2a53;
+}
+
+.logout-link {
+    color: #dc3545;
+}
+
+.setting-content label,
+.setting-content .form-text-small {
+    color: #bbb;
+}
+
+.form-control-dark {
+    background-color: #1a2a53;
+    border: 1px solid #1a2a53;
+    color: #fff;
+}
+
+.form-control-dark:focus {
+    background-color: #1a2a53;
+    border-color: #00c6ff;
+    box-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+    color: #fff;
+}
+
+.premium-badge {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.profile-avatar-container {
+    width: 80px;
+    height: 80px;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+}
+
+.edit-icon {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: #007bff;
+    color: #fff;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.invoice-table thead th {
+    background-color: #1a2a53;
+    color: #fff;
+    border-bottom: 2px solid #00c6ff;
+}
+
+.invoice-table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+.invoice-table tbody tr:hover {
+    background-color: #1a2a53;
+}
+
+.invoice-table tbody tr td {
+    color: #fff;
+    border-top: 1px solid #1a2a53;
+}
+
+.download-btn-pdf, .download-btn-png {
+    color: #fff;
+    border: none;
+    font-weight: bold;
+    padding: 0.3rem 0.8rem;
+    border-radius: 5px;
+}
+
+.download-btn-pdf {
+    background-color: #dc3545; /* Red for PDF */
+}
+
+.download-btn-png {
+    background-color: #28a745; /* Green for PNG */
+}
+/* Custom styling for the search input and category buttons */
+.search-form-group {
+    background-color: var(--subtle-blue);
+    border: 2px solid var(--border-blue);
+    border-radius: 50px; /* Make it a pill shape */
+    transition: all 0.3s ease;
+}
+
+.search-form-group:focus-within {
+    border-color: var(--accent-blue-light);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+}
+
+.custom-search-input {
+    background-color: transparent;
+    border: none;
+    color: #fff;
+}
+
+.custom-search-input::placeholder {
+    color: var(--placeholder-color);
+}
+
+.course-badge {
+    background-color: var(--subtle-blue);
+    border: 2px solid var(--border-blue);
+    color: #fff;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.course-badge:hover {
+    background: var(--primary-gradient);
+    border-color: transparent;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 229, 255, 0.2);
+}
+
+.course-badge:active,
+.course-badge.active {
+    background: var(--primary-gradient);
+    border-color: transparent;
+    color: #fff;
+}
+
+.text-primary-gradient {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
