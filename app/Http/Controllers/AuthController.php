@@ -129,7 +129,9 @@ class AuthController extends Controller
         $imagepath=null;
         if($request->hasFile('image'))
         {
+            // dd($request->file('image'));
             $imagepath=$request->file('image')->store('profiles','public');
+
         }
 
         $user=auth()->user();

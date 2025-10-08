@@ -9,6 +9,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\AdminBlogController;
+use App\Http\Controllers\QuizzesController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -34,6 +35,14 @@ Route::get('/courses/{slug}', [CourseController::class, 'show'])->name('courses.
 //learning Path
 Route::get('/learning-path', [CourseController::class, 'learningPath'])->name('learning.path');
 
+//quiz
+Route::get('quizzes',[QuizzesController::class,'index'])->middleware('auth')->name('quizzes');
+Route::get('quizzes/show/{quiz}',[QuizzesController::class,'show'])->middleware('auth')->name('quizzes.show');
+
+//quiz submit
+Route::post('/quiz-submit', [QuizzesController::class, 'submit'])->name('quiz.submit');
+
+// Route::get('certificate/{}')
 
 //register form
 Route::get('register',[AuthController::class,'register'])->middleware('guest');

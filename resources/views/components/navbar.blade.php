@@ -73,7 +73,7 @@
                       <a class="nav-link text-white" href="{{ route('courses.index') }}">Courses</a>
                   </li>
                   <li class="nav-item">
-                      <a class="nav-link text-white" href="#learning-path">Learning Path</a>
+                      <a class="nav-link text-white" href="{{route('learning.path')}}">Learning Path</a>
                   </li>
                   <li class="nav-item">
                       <a class="nav-link text-white" href="#blogs-tricks">Blogs &amp; Tricks</a>
@@ -87,6 +87,10 @@
                           <a href="login" class="nav-link text-white">Login</a>
                       </li>
                   @else
+                     <li class="nav-item">
+                        <a class="nav-link text-white" href="{{route('quizzes')}}">Quizzes</a>
+                    </li>
+
                       <li class="nav-item dropdown d-flex align-items-center">
                           <a class="nav-link text-white dropdown-toggle" href="#" role="button"
                               data-bs-toggle="dropdown" aria-expanded="false">

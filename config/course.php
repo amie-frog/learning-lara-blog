@@ -16,6 +16,10 @@ return [
         'name' => 'Laravel',
         'playlist_id' => 'PLr3d3QYzkw2xTKNyWpm7XZ63j-HntTyvC',
     ],
+    'laravel' => [
+        'name' => 'Laravel basic to Pro',
+        'playlist_id' => 'PL9TPlJ_mMj-RDxjfEZcfO4-VrkGR3bOZ3',
+    ],
     'vue' => [
         'name' => 'Vue.js',
         'playlist_id' => 'PLVThfwUGtbI8G1v_OCVfkunwCmc8_mM8f',

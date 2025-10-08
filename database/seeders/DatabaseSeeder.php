@@ -39,6 +39,10 @@ class DatabaseSeeder extends Seeder
     Blog::factory(2)->create(['categories_id'=>$frontend->id,'user_id'=>$mgmg->id]);
     Blog::factory(2)->create(['categories_id'=>$backend->id,'user_id'=>$koko]);
 
-
+        $this->call([
+            QuizSeeder::class,
+            QuestionSeeder::class,
+            OptionSeeder::class,
+        ]);
      }
 }
